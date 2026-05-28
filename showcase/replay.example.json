@@ -1,0 +1,24 @@
+{
+  "schema_version": "1",
+  "domain_id": "your-domain-uuid",
+  "binding_vow_version": "1.0.0",
+  "visibility": "gallery_public",
+  "replay": {
+    "episode-uuid": [
+      {
+        "step": 1,
+        "observation": {
+          "symbol": "SPY",
+          "step": 0,
+          "bar": { "close": 512.34, "daily_return": 0.0042 },
+          "position": { "cash": 10000, "shares": 0, "portfolio_value": 10000 },
+          "message": "Paper trade SPY. Actions: buy, sell, hold."
+        },
+        "reasoning": "Momentum is positive on the daily bar; deploy a quarter of cash.",
+        "action": "buy",
+        "reward": 0.0018,
+        "terminated": false
+      }
+    ]
+  }
+}

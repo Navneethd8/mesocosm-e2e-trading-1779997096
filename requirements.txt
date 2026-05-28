@@ -1,0 +1,11 @@
+# Optional: packages YOUR env imports (numpy, pandas, …).
+#
+# - Local dev: pip install -r requirements.txt when env.py imports them.
+# - Platform: sandbox/worker runs `pip install -r requirements.txt` on submit.
+#
+# Do not list bench_common / mesocosm here — the CLI wheel (local) and the
+# sandbox image (cloud) already provide bench_common, fastapi, uvicorn, httpx,
+# and pydantic for adapter.py.
+
+# Trading bot scaffold: free Yahoo Finance OHLCV (no API key).
+yfinance>=0.2.40

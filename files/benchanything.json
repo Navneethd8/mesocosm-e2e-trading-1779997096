@@ -1,0 +1,51 @@
+{
+  "id": "trading-bot",
+  "adapter": "adapter.py",
+  "name": "Trading Bot",
+  "description": "Paper-trade a single symbol on daily OHLCV bars; maximize portfolio return.",
+
+  "binding_vow": {
+    "version": "1.0.0",
+    "tier": "tier1",
+    "description": "The agent receives price features and its cash/share position each trading day. It chooses buy, sell, or hold. Rewards are continuous log-returns on portfolio value each step so eval runs show a performance gradient.",
+
+    "observation_space": {
+      "type": "json",
+      "description": "{ symbol, step, max_steps, bar: { open, high, low, close, volume, daily_return }, position: { cash, shares, portfolio_value }, message }"
+    },
+
+    "action_space": {
+      "type": "discrete",
+      "enum_values": ["buy", "sell", "hold"],
+      "description": "buy: deploy 25% of cash; sell: liquidate 25% of shares; hold: no trade"
+    },
+
+    "reward": {
+      "type": "scalar",
+      "range": { "low": -0.2, "high": 0.2 },
+      "description": "Per-step log return ln(V_t / V_{t-1}) on portfolio value; episode score is cumulative return"
+    },
+
+    "episode": {
+      "max_steps": 30,
+      "deterministic_reset": true,
+      "supports_seed": true,
+      "parallel_episodes": 1,
+      "observability": "full"
+    },
+
+    "techniques": []
+  },
+
+  "scoring": {
+    "primary_metric": "total_return",
+    "higher_is_better": true,
+    "metrics": [
+      {
+        "name": "total_return",
+        "type": "episode_reward",
+        "aggregation": "mean"
+      }
+    ]
+  }
+}
